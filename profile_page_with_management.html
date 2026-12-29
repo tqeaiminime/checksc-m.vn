@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f8fb" />
+  <meta name="description" content="Trang hồ sơ cá nhân và thông tin liên hệ." />
+  <title>Hồ sơ cá nhân - Phạm Phước Thiện</title>
+  <style>
+    :root {
+      --page-bg: #f7f8fb;
+      --card-bg: #ffffff;
+      --text: #273447;
+      --muted: #748091;
+      --blue: #2864b5;
+      --blue-button: #4384ed;
+      --lime: #dce64b;
+      --green: #168d77;
+      --red: #e00000;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--page-bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 36px auto 24px;
+    }
+
+    .profile-head {
+      text-align: center;
+      padding: 12px 16px 28px;
+    }
+
+    .avatar {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      background: linear-gradient(135deg, #263f63, #5b83b6);
+      border: 4px solid #fff;
+      box-shadow: 0 4px 18px rgba(30, 55, 85, .16);
+      font-size: 23px;
+      font-weight: 800;
+    }
+
+    .profile-head h1 {
+      margin: 0;
+      font-size: clamp(25px, 4vw, 34px);
+    }
+
+    .subtitle { margin: 5px 0 18px; color: var(--muted); }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 18px 0 14px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-width: 170px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      color: #fff;
+      background: var(--blue-button);
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 5px 12px rgba(52, 116, 215, .15);
+    }
+
+    .button.secondary { background: #3076d8; }
+    .button:hover { filter: brightness(.96); }
+
+    .round-icon {
+      width: 23px;
+      height: 23px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,.22);
+      font-weight: 800;
+    }
+
+    .notice {
+      display: inline-block;
+      padding: 6px 12px;
+      border: 1px solid #eee4a5;
+      border-radius: 999px;
+      background: #fffdf0;
+      color: #796b20;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .card {
+      min-width: 0;
+      padding: 24px;
+      border: 1.5px solid var(--lime);
+      border-radius: 16px;
+      background: var(--card-bg);
+      box-shadow: 0 3px 12px rgba(35, 45, 60, .035);
+    }
+
+    .card h2 {
+      margin: 0 0 22px;
+      font-size: 22px;
+      line-height: 1.3;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 132px;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .contact-list { display: grid; gap: 17px; min-width: 0; }
+
+    .detail {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      align-items: start;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .symbol {
+      color: #17202d;
+      font-size: 22px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .zalo-symbol {
+      width: 25px;
+      height: 25px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #17202d;
+      color: #fff;
+      font-size: 13px;
+    }
+
+    a.contact-link {
+      color: var(--blue);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    a.contact-link:hover { text-decoration: underline; }
+
+    .qr-placeholder {
+      width: 132px;
+      height: 132px;
+      display: grid;
+      place-items: center;
+      padding: 10px;
+      border: 1px dashed #cbd2dc;
+      border-radius: 14px;
+      background: repeating-linear-gradient(45deg, #fafbfc, #fafbfc 8px, #f3f5f7 8px, #f3f5f7 16px);
+      color: #85909d;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .profile-list, .service-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    .profile-list { display: grid; gap: 12px; }
+    .profile-list strong { color: var(--text); }
+    .status-self-declared { color: #9b6a13; font-weight: 700; }
+    .amount { color: var(--red); font-weight: 800; }
+
+    .wide { margin-top: 20px; }
+    .service-list { display: grid; gap: 10px; }
+    .service-list li::marker { color: var(--green); }
+
+    .payment-box {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .payment-item {
+      padding: 13px 15px;
+      border: 1px solid #e7eaf0;
+      border-radius: 10px;
+      background: #fafbfd;
+    }
+
+    .payment-item small { display: block; margin-bottom: 3px; color: var(--muted); }
+    .payment-item strong { overflow-wrap: anywhere; }
+
+    .disclaimer {
+      margin-top: 20px;
+      padding: 12px 14px;
+      border-left: 3px solid #d8c45b;
+      border-radius: 6px;
+      background: #fffdf2;
+      color: #716a4c;
+      font-size: 13px;
+    }
+
+    footer {
+      padding: 22px 8px 8px;
+      color: #929baa;
+      text-align: center;
+      font-size: 13px;
+    }
+
+
+
+    .management-contact {
+      margin: 24px auto 0;
+      padding: 28px 18px 30px;
+      text-align: center;
+      background: #fff;
+      border: 1px solid #eceff3;
+      border-radius: 14px;
+    }
+
+    .management-lock {
+      display: block;
+      margin: 0 auto 22px;
+      color: #ef1717;
+      font-size: 76px;
+      line-height: 1.2;
+    }
+
+    .management-title {
+      margin: 0 0 16px;
+      color: #153fbd;
+      font-size: 20px;
+      font-weight: 500;
+    }
+
+    .management-divider {
+      width: 150px;
+      margin: 0 auto 6px;
+      border: 0;
+      border-top: 1px solid #333;
+    }
+
+    .management-line {
+      margin: 0;
+      color: #153fbd;
+      font-size: clamp(16px, 2.2vw, 20px);
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+    }
+
+    .management-line + .management-line {
+      margin-top: 2px;
+    }
+
+    @media (max-width: 760px) {
+      .page { width: min(100% - 22px, 560px); margin-top: 18px; }
+      .grid { grid-template-columns: 1fr; }
+      .card { padding: 19px; }
+      .contact-layout { grid-template-columns: minmax(0, 1fr) 104px; gap: 10px; }
+      .qr-placeholder { width: 104px; height: 104px; font-size: 11px; }
+      .detail { font-size: 15px; }
+      .payment-box { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 390px) {
+      .contact-layout { grid-template-columns: 1fr; }
+      .qr-placeholder { width: 112px; height: 112px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="profile-head">
+      <div class="avatar" aria-label="Ảnh đại diện">PT</div>
+      <h1>Phạm Phước Thiện</h1>
+
+      <div class="actions">
+        <a class="button" href="https://zalo.me/0793294181" target="_blank" rel="noopener noreferrer">
+          <span class="round-icon">Z</span> Liên hệ Zalo
+        </a>                                                    
+        <a class="button secondary" href="#contact">
+          <span class="round-icon">➤</span> Thông tin liên hệ
+        </a>
+      </div>                           
+         </header>
+
+    <section class="grid" aria-label="Thông tin hồ sơ">
+      <article class="card" id="contact">
+        <h2>Thông tin liên hệ</h2>
+        <div class="contact-layout">
+          <div class="contact-list">
+            <div class="detail">
+              <span class="symbol" aria-hidden="true">f</span>
+              <span>Facebook:
+                <a class="contact-link" href="https://www.facebook.com/phuocthien69" target="_blank" rel="noopener noreferrer">phuocthien69</a>
+              </span>
+            </div>
+
+            <div class="detail">
+              <span class="symbol" aria-hidden="true"><span class="zalo-symbol">Z</span></span>
+              <span>Inbox Zalo:
+                <a class="contact-link" href="https://zalo.me/0793294181" target="_blank" rel="noopener noreferrer">0793294181</a>
+              </span>
+            </div>
+
+            <div class="detail">
+              <span class="symbol" aria-hidden="true">♪</span>
+              <span>TikTok: <span>Chưa cập nhật liên kết</span></span>
+            </div>
+          </div>
+
+          <div class="qr-placeholder" aria-label="">
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Hồ sơ hạng bạc</h2>
+        <ul class="profile-list">
+          <li>Hỗ trợ : Xuất Sắc                                         
+          <li>Điểm tín nhiệm : 100/100
+          <li>Ngày tham gia: <strong>25/12/2026</strong></li>
+          <li>Khuyến nghị giao dịch : <strong>dưới 30 triệu </strong></li>             
+       </ul>
+      </article>
+    </section>
+
+    <section class="card wide">
+      <h2>Giới thiệu / Dịch vụ</h2>
+      <ul class="service-list">
+        <li><strong>Trung tâm giao dịch / đổi tiền</strong></li>
+        <li><strong>Mua bán tài khoản Free Fire</strong></li>
+      </ul>
+
+      <div class="payment-box">
+        <div class="payment-item"><small>Phương thức thanh toán (tuỳ chọn)</small><strong>MBBANK</strong></div>
+        <div class="payment-item"><small>Tên chủ tài khoản</small><strong>PHAM PHUOC THIEN</strong></div>
+        <div class="payment-item"><small>Thông tin tài khoản</small><strong>•••• •••• 8821</strong></div>
+      </div>
+
+      <div>
+       
+      </div>
+    </section>
+
+
+
+    <section class="management-contact" aria-label="Liên hệ quản lí"
+ <span class="management-lock" role="img" aria-label="Ổ khóa">🔒</span>
+<h2 class="management-title">LIÊN HỆ QUẢN LÝ</h2>
+      <hr class="management-divider" />
+      <p class="management-line">Bản Tin CS - Tele Check - Dis Check</p>
+      <p class="management-line">Đăng ký làm Admin CS ★ Nội quy box giao dịch</p>
+    </section>
+
+    <footer>© <span id="year"></span> · Trang hồ sơ cá nhân</footer>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
